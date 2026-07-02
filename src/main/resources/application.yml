@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: DAM_Prototype
+  datasource:
+    url: jdbc:postgresql://localhost:5432/damdb
+    username: damuser
+    password: dampass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        name: JSESSIONID
+        http-only: true
+        secure: false
+        same-site: lax
+        path: /
