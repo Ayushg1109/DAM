@@ -23,6 +23,9 @@ public class AppGroup {
 	@Column(name = "description", length = 500)
 	private String description;
 
+	@Column(name = "enabled", nullable = false)
+	private boolean enabled = true;
+
 	public AppGroup() {
 	}
 
@@ -48,5 +51,13 @@ public class AppGroup {
 
 	public void setDescription(String description) {
 		this.description = description;
+	}
+
+	public boolean isEnabled() {
+		return enabled;
+	}
+
+	public void setEnabled(boolean enabled) {
+		this.enabled = enabled;
 	}
 }

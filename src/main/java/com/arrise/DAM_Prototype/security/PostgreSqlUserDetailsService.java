@@ -38,6 +38,7 @@ public class PostgreSqlUserDetailsService implements UserDetailsService {
 		}
 
 		List<GrantedAuthority> authorities = appUser.getGroups().stream()
+				.filter(AppGroup::isEnabled)
 				.map(AppGroup::getName)
 				.filter(StringUtils::hasText)
 				.map(SimpleGrantedAuthority::new)
